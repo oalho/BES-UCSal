@@ -1,0 +1,29 @@
+body { 
+    font-family: sans-serif; 
+    margin: 24px; 
+    color: #eb6e6e; 
+}
+
+body.escuro { 
+    background: #111827; 
+    color: #02a59d; 
+}
+
+.projeto { 
+    border: 1px solid #3b3e42; 
+    padding: 16px; 
+    margin: 12px 0; 
+}
+
+.destaque { 
+    border: 3px solid #ff1a09; 
+}
+
+.oculto { 
+    display: none; 
+}
+
+:focus-visible { 
+    outline: 3px solid #9feb25cc; 
+    outline-offset: 3px; 
+}

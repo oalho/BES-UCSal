@@ -1,0 +1,6 @@
+console.log(document.querySelector("#titulo"))
+console.log(getElementById())
+console.log(querySelector())
+console.log(querSelectorAll())
+console.log(getElementsByClassName())
+console.log(getElementsByTagName())
