@@ -3,104 +3,149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio - Alho</title>
+  <title>Portfólio - Alan</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Alho</h1>
+  <header class="cabecalho">
+    <h1>Alan</h1>
     <p>Estudante de Front-End em formação</p>
-    <nav>
-      <div>
+    <nav class="menu" aria-label="Navegação principal">
       <a href="#sobre">Sobre mim</a>
-      </div>
-      <div>
       <a href="#conhecimentos">Conhecimentos</a>
-      </div>
-      <div>
       <a href="#projetos">Projetos</a>
-      </div>
       <a href="#contato">Contato</a>
     </nav>
   </header>
 
   <main>
-    <section id="sobre">
+    <section id="sobre" class="secao">
       <h2>Sobre mim</h2>
-      <p>Meu pseudônimo é Alho e estou no começo da jornada na área de tecnologia. Estou me esforçando o máximo que consigo para melhorar!</p>
+      <p>Meu nome é Alan e estou no começo da jornada na área de tecnologia. Sou minimalista, prezo por organização e estou me esforçando o máximo que consigo para melhorar!</p>
     </section>
 
-    <section id="conhecimentos">
+    <section id="conhecimentos" class="secao">
       <h2>Conhecimentos</h2>
-      <div class="tabela-container"><table>
-        <thead>
-          <tr>
-            <th>Tecnologia</th>
-            <th>Nível</th>
-            <th>Onde aplico</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>HTML</td>
-            <td>Intermediário</td>
-            <td>Estrutura de páginas</td>
-          </tr>
-          <tr>
-            <td>CSS</td>
-            <td>Iniciante</td>
-            <td>Estilização visual</td>
-          </tr>
-          <tr>
-            <td>JavaScript</td>
-            <td>Iniciante</td>
-            <td>Interatividade</td>
-          </tr>
-          <tr>
-            <td>Git e GitHub</td>
-            <td>Iniciante</td>
-            <td>Controle de versão</td>
-          </tr>
-        </tbody>
-      </table> </div>
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tecnologia</th>
+              <th>Nível</th>
+              <th>Onde aplico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTML</td>
+              <td>Intermediário</td>
+              <td>Estrutura de páginas</td>
+            </tr>
+            <tr>
+              <td>CSS</td>
+              <td>Iniciante</td>
+              <td>Estilização visual</td>
+            </tr>
+            <tr>
+              <td>JavaScript</td>
+              <td>Iniciante</td>
+              <td>Interatividade</td>
+            </tr>
+            <tr>
+              <td>Git e GitHub</td>
+              <td>Iniciante</td>
+              <td>Controle de versão</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section id="projetos">
+    <section id="projetos" class="secao">
       <h2>Projetos</h2>
-      <article>
-        <h3>Meu primeiro site</h3>
-        <p>Projeto criado para praticar estrutura HTML e organização de conteúdo.</p>
-        <p><strong>Tecnologias:</strong> HTML</p>
-        <a href="#" target="_blank" rel="noopener noreferrer">Ver projeto</a>
-      </article>
-      <article>
-        <h3>Portfólio pessoal</h3>
-        <p>Projeto em desenvolvimento para apresentar meus conhecimentos.</p>
-        <p><strong>Tecnologias:</strong> HTML, CSS e JavaScript</p>
-        <a href="#" target="_blank" rel="noopener noreferrer">Ver repositório</a>
-      </article>
+      
+      <!-- Filtro exigido na Etapa 3 -->
+      <div class="filtro-container" role="toolbar" aria-label="Filtro de projetos">
+        <button type="button" class="filtro-btn active" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro-btn" data-filter="html" aria-pressed="false">HTML</button>
+        <button type="button" class="filtro-btn" data-filter="css" aria-pressed="false">CSS</button>
+        <button type="button" class="filtro-btn" data-filter="js" aria-pressed="false">JavaScript</button>
+      </div>
+      <p id="contador-projetos" class="contador-info" aria-live="polite">Mostrando 2 de 2 projetos</p>
+
+      <div class="cards" id="lista-projetos">
+        <article class="card" data-categoria="html">
+          <h3>Meu primeiro site</h3>
+          <p>Projeto criado para praticar estrutura HTML e organização de conteúdo.</p>
+          <p><strong>Tecnologias:</strong> HTML</p>
+          <a href="#" class="botao" target="_blank" rel="noopener noreferrer">Ver projeto</a>
+        </article>
+        <article class="card" data-categoria="html css js">
+          <h3>Portfólio pessoal</h3>
+          <p>Projeto em desenvolvimento para apresentar meus conhecimentos e interatividade.</p>
+          <p><strong>Tecnologias:</strong> HTML, CSS e JavaScript</p>
+          <a href="#" class="botao" target="_blank" rel="noopener noreferrer">Ver repositório</a>
+        </article>
+      </div>
+      <p id="mensagem-vazia" class="mensagem-vazia oculto">Nenhum projeto encontrado para esta categoria.</p>
     </section>
 
-    <section id="contato">
+    <section id="contato" class="secao">
       <h2>Contato</h2>
-      <form>
-        <label for="nome">Nome</label>
-        <input type="text" id="nome" name="nome" required>
+      
+      <!-- Formulário estruturado conforme as Etapas 5 e 6 -->
+      <form id="form-contato" novalidate>
+        <div class="form-grupo">
+          <label for="nome">Nome <span class="obrigatorio">*</span></label>
+          <input type="text" id="nome" name="nome" required minlength="3" maxlength="80" aria-describedby="erro-nome">
+          <span id="erro-nome" class="mensagem-erro" aria-live="polite"></span>
+        </div>
 
-        <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" required>
+        <div class="form-grupo">
+          <label for="email">E-mail <span class="obrigatorio">*</span></label>
+          <input type="email" id="email" name="email" required aria-describedby="erro-email">
+          <span id="erro-email" class="mensagem-erro" aria-live="polite"></span>
+        </div>
 
-        <label for="mensagem">Mensagem</label>
-        <textarea id="mensagem" name="mensagem" required></textarea>
+        <div class="form-grupo">
+          <label for="motivo">Motivo do contato <span class="obrigatorio">*</span></label>
+          <select id="motivo" name="motivo" required aria-describedby="erro-motivo">
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="oportunidade">Oportunidade profissional</option>
+            <option value="freelance">Projeto freelance</option>
+            <option value="outro">Outro</option>
+          </select>
+          <span id="erro-motivo" class="mensagem-erro" aria-live="polite"></span>
+        </div>
 
-        <button type="submit">Enviar mensagem</button>
+        <!-- Campo condicional exigido no PDF -->
+        <div class="form-grupo oculto" id="grupo-assunto-adicional">
+          <label for="assunto-adicional">Assunto adicional <span class="obrigatorio">*</span></label>
+          <input type="text" id="assunto-adicional" name="assuntoAdicional" minlength="5" maxlength="100" aria-describedby="erro-assunto">
+          <span id="erro-assunto" class="mensagem-erro" aria-live="polite"></span>
+        </div>
+
+        <div class="form-grupo">
+          <label for="mensagem">Mensagem <span class="obrigatorio">*</span> (30 a 1000 caracteres)</label>
+          <textarea id="mensagem" name="mensagem" rows="4" required minlength="30" maxlength="1000" aria-describedby="erro-mensagem"></textarea>
+          <div class="contador-container">
+            <span id="contador-caracteres">0 / 1000</span>
+          </div>
+          <span id="erro-mensagem" class="mensagem-erro" aria-live="polite"></span>
+        </div>
+
+        <div id="status-envio" class="status-envio" aria-live="polite"></div>
+
+        <button type="submit" id="botao-enviar">Enviar mensagem</button>
       </form>
     </section>
   </main>
 
-  <footer>
+  <footer class="cabecalho" style="padding: 20px; font-size: 14px; margin-top: 40px;">
     <p>Portfólio de Alho -- 2026</p>
     <p>Desenvolvido como atividade da disciplina de Programação Front-End.</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
